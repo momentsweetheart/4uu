@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="center">
+    <div class="card">
+        <h1> Will you be my Valentine? 💘</h1>
+        <!-- หรือเปลี่ยนเป็น Will you be my Valentine? -->
+
+        <div class="buttons">
+            <button id="yesBtn" class="yes-btn">YES ✨</button>
+            <button id="noBtn" class="noBtn">NO 😭</button>
+        </div>
+
+    </div>
+
+    <script>
+       let clickCount = 0;
+let scale = 1;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+const noTexts = [
+  "Are you sure?",
+  "Think again 😢",
+  "Are you really sure?",
+  "I'll give you one more chance",
+  "Still not pressing YES?"
+];
+
+noBtn.addEventListener("click", () => {
+  clickCount++;
+
+  // เปลี่ยนข้อความ
+  noBtn.textContent = noTexts[Math.min(clickCount - 1, noTexts.length - 1)];
+
+  // ตั้งให้หนี หลังจากคลิกครั้งแรก
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+
+  // YES ใหญ่ขึ้น
+  scale += 0.15;
+  yesBtn.style.transform = `scale(${scale})`;
+
+  // ครั้งที่ 5 → NO หาย
+  if (clickCount >= 6) {
+    noBtn.style.display = "none";
+    yesBtn.style.transform = "scale(1.8)";
+  }
+});
+
+yesBtn.addEventListener("click", () => {
+  window.location.href = "yes.html";
+});
+
+    </script>
+
+
+</body>
+
+</html>
+
